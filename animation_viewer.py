@@ -49,11 +49,30 @@ direction = 1 # 1: 오른쪽, -1: 왼쪽
 left_limit = 80
 right_limit = window_width - 80
 
-# while walk_x < window_width - 80:
+# 구르기
+ROLL_TOP_ROW    = 0
+ROLL_BOTTOM_ROW = 1
+
+ROLL_TOP_START,    ROLL_TOP_END    = 8, 15
+ROLL_BOTTOM_START, ROLL_BOTTOM_END = 8, 15
+
+def build_span(row, c0, c1):
+    return [grid_from_top(sheet_h, c, row) for c in range(c0, c1 + 1)]
+
+roll_frames = build_span(ROLL_TOP_ROW,    ROLL_TOP_START,    ROLL_TOP_END) + \
+              build_span(ROLL_BOTTOM_ROW, ROLL_BOTTOM_START, ROLL_BOTTOM_END)
+
+# 토글
+frames = walk_frames
+use_roll = False
+
+# -------------------------------- #
+
 while True:
     clear_canvas()
     grass.draw(400, 30)
-    sx, sy, sw, sh = walk_frames[frame]
+    # sx, sy, sw, sh = walk_frames[frame]
+    sx, sy, sw, sh = frames[frame]
     dw, dh = int(sw * scale), int(sh * scale)
 
     if direction == 1:
@@ -64,7 +83,14 @@ while True:
     update_canvas()
     delay(frame_time)
 
-    frame = (frame + 1) % len(walk_frames)
+    # frame = (frame + 1) % len(walk_frames)
+    frame += 1
+    if frame >= len(frames):
+        frame = 0
+        # 한 바퀴 토글
+        use_roll = not use_roll
+        frames = roll_frames if use_roll else walk_frames
+
     walk_x += speed * direction
 
     if walk_x >= right_limit:
@@ -75,7 +101,4 @@ while True:
         direction = 1
 
 close_canvas()
-
-if __name__ == '__main__':
-    main()
 
