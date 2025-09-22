@@ -36,27 +36,21 @@ sheet = load_image('mario_sheet.png')
 sheet_h = sheet.h
 
 def grid_from_top(sheet_h, col, top_row):
-    sx = margin_x + col * (tile_width  + space_x)
+
+    sx = margin_x + col * (tile_width + space_x)
     sy_from_top = margin_y + top_row * (tile_height + space_y)
     sy = sheet_h - sy_from_top - tile_height
-    return (sx, sy, tile_width, tile_height)
+    return sx, sy, tile_width, tile_height
 
-# 걷기 프레임 좌표들
-walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
-               for c in range(start, end_frame + 1)]
 
-while walk_x < window_width - 80:
-    clear_canvas()
+# 맨 윗줄 0번째 프레임만 잘라서 보이기
+sx, sy, sw, sh = grid_from_top(sheet_h, start, TOP_ROW_FROM_TOP)
+dw, dh = int(sw * scale), int(sh * scale)
 
-    sx, sy, sw, sh = walk_frames[frame]
-    dw, dh = int(sw * scale), int(sh * scale)
-    sheet.clip_draw(sx, sy, sw, sh, walk_x, draw_y, dw, dh)
-
-    update_canvas()
-    delay(frame_time)
-
-    frame = (frame + 1) % len(walk_frames)
-    walk_x += speed
+clear_canvas()
+sheet.clip_draw(sx, sy, sw, sh, 200, draw_y, dw, dh)
+update_canvas()
+delay(1.0)
 
 close_canvas()
 
