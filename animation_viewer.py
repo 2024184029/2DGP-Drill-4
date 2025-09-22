@@ -34,7 +34,7 @@ draw_y = 100          # 화면에 나오는 y 좌표
 # -------------------------------- #
 # 3번째 애니메이션
 EXTRA_ROW    = 2   # 3번째 행
-EXTRA_START, EXTRA_END = 0, 16
+EXTRA_START, EXTRA_END = 0, 17
 
 # 4번째 애니메이션
 FIFTH_ROW   = 0
@@ -73,7 +73,7 @@ walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
 roll_frames = build_span(ROLL_TOP_ROW, ROLL_TOP_START, ROLL_TOP_END)
 # -------------------------------- #
 extra_frames = build_span(EXTRA_ROW, EXTRA_START, EXTRA_END)
-extra2_frames = build_span(FIFTH_ROW, FIFTH_START, FIFTH_END)  # 5행 1~5
+extra2_frames = build_span(FIFTH_ROW, FIFTH_START, FIFTH_END)
 
 anims = [walk_frames, roll_frames, extra_frames, extra2_frames]
 anim_idx = 0
@@ -113,5 +113,4 @@ while True:
         frames = anims[anim_idx]
         frame = 0
         delay(PAUSE_SEC)
-
 close_canvas()
