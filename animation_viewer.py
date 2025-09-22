@@ -45,6 +45,19 @@ def grid_from_top(sheet_h, col, top_row):
 walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
                for c in range(start, end_frame + 1)]
 
+while walk_x < window_width - 80:
+    clear_canvas()
+
+    sx, sy, sw, sh = walk_frames[frame]
+    dw, dh = int(sw * scale), int(sh * scale)
+    sheet.clip_draw(sx, sy, sw, sh, walk_x, draw_y, dw, dh)
+
+    update_canvas()
+    delay(frame_time)
+
+    frame = (frame + 1) % len(walk_frames)
+    walk_x += speed
+
 close_canvas()
 
 if __name__ == '__main__':
