@@ -53,7 +53,7 @@ right_limit = window_width - 80
 ROLL_TOP_ROW    = 0
 ROLL_BOTTOM_ROW = 1
 
-ROLL_TOP_START,    ROLL_TOP_END    = 8, 15
+ROLL_TOP_START,    ROLL_TOP_END    = 8, 15 # 0~7 걷기, 8~15 구르기
 ROLL_BOTTOM_START, ROLL_BOTTOM_END = 8, 15
 
 def build_span(row, c0, c1):
@@ -65,6 +65,8 @@ roll_frames = build_span(ROLL_TOP_ROW,    ROLL_TOP_START,    ROLL_TOP_END) + \
 # 토글
 frames = walk_frames
 use_roll = False
+edge_hits = 0 # 모서리마다 +1
+loops_done = 0 # 왕복할 때마다 +1
 
 # -------------------------------- #
 
@@ -83,22 +85,33 @@ while True:
     update_canvas()
     delay(frame_time)
 
-    # frame = (frame + 1) % len(walk_frames)
-    frame += 1
-    if frame >= len(frames):
-        frame = 0
-        # 한 바퀴 토글
-        use_roll = not use_roll
-        frames = roll_frames if use_roll else walk_frames
+    frame = (frame + 1) % len(walk_frames)
+    # frame += 1
+    # if frame >= len(frames):
+    #     frame = 0
+    #     # 한 바퀴 토글
+    #     use_roll = not use_roll
+    #     frames = roll_frames if use_roll else walk_frames
 
     walk_x += speed * direction
 
     if walk_x >= right_limit:
         walk_x = right_limit
         direction = -1
+        edge_hits += 1
     elif walk_x <= left_limit:
         walk_x = left_limit
         direction = 1
+        edge_hits += 1
+
+    if edge_hits >= 5:
+            edge_hits = 0
+            loops_done += 1
+
+            use_roll = not use_roll
+            frames = roll_frames if use_roll else walk_frames
+            frame = 0
+            loops_done = 0
 
 close_canvas()
 
