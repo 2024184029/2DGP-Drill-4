@@ -31,17 +31,14 @@ window_height = 600
 
 TOP_ROW_FROM_TOP = 0   # 걷기부터 시작 (0부터 시작)
 draw_y = 100          # 화면에 나오는 y 좌표
-
-start_edge = None
-seen_other = False
 # -------------------------------- #
 # 3번째 애니메이션
 EXTRA_ROW    = 2   # 3번째 행
-EXTRA_START, EXTRA_END = 0, 17 # 0~17 프레임
+EXTRA_START, EXTRA_END = 0, 16
 
 # 4번째 애니메이션
-FIFTH_ROW   = 5 # 6번째 행
-FIFTH_START, FIFTH_END = 0, 5 # 1~5 프레임
+FIFTH_ROW   = 0
+FIFTH_START, FIFTH_END = 13, 16 # 달리기 애니메이션
 # -------------------------------- #
 open_canvas(window_width, window_height)
 grass = load_image('grass.png')
@@ -74,7 +71,6 @@ walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
                for c in range(start, end_frame + 1)]
 # 구르기 프레임
 roll_frames = build_span(ROLL_TOP_ROW, ROLL_TOP_START, ROLL_TOP_END)
-
 # -------------------------------- #
 extra_frames = build_span(EXTRA_ROW, EXTRA_START, EXTRA_END)
 extra2_frames = build_span(FIFTH_ROW, FIFTH_START, FIFTH_END)  # 5행 1~5
