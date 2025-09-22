@@ -31,7 +31,19 @@ window_height = 600
 TOP_ROW_FROM_TOP = 0   # 걷기부터 시작 (0부터 시작)
 draw_y = 300          # 화면에 나오는 y 좌표
 
+open_canvas(window_width, window_height)
+sheet = load_image('mario_sheet.png')
+sheet_h = sheet.h
 
+def grid_from_top(sheet_h, col, top_row):
+    sx = margin_x + col * (tile_width  + space_x)
+    sy_from_top = margin_y + top_row * (tile_height + space_y)
+    sy = sheet_h - sy_from_top - tile_height
+    return (sx, sy, tile_width, tile_height)
+
+# 걷기 프레임 좌표들
+walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
+               for c in range(start, end_frame + 1)]
 
 close_canvas()
 
