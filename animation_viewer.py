@@ -27,7 +27,7 @@ window_width = 800
 window_height = 600
 
 TOP_ROW_FROM_TOP = 0   # 걷기부터 시작 (0부터 시작)
-draw_y = 300          # 화면에 나오는 y 좌표
+draw_y = 100          # 화면에 나오는 y 좌표
 
 open_canvas(window_width, window_height)
 grass = load_image('grass.png')
@@ -47,7 +47,7 @@ walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
 
 while walk_x < window_width - 80:
     clear_canvas()
-
+    grass.draw(400, 30)
     sx, sy, sw, sh = walk_frames[frame]
     dw, dh = int(sw * scale), int(sh * scale)
     sheet.clip_draw(sx, sy, sw, sh, walk_x, draw_y, dw, dh)
