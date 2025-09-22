@@ -32,7 +32,7 @@ TOP_ROW_FROM_TOP = 0   # 걷기부터 시작 (0부터 시작)
 draw_y = 300          # 화면에 나오는 y 좌표
 
 open_canvas(window_width, window_height)
-sheet = load_image('mario_sheet.png')
+sheet = load_image('mario_moves.png')
 sheet_h = sheet.h
 
 # -------------------------------- #
