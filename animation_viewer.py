@@ -20,6 +20,7 @@ left_limit = 80
 walk_x = left_limit
 start = 0
 end_frame = 6 # 마지막 프레임
+edge_hits  = 0  # 모서리 찍은 횟수
 
 frame = 0
 frame_time = 1.0 / FPS
@@ -31,11 +32,15 @@ window_height = 600
 TOP_ROW_FROM_TOP = 0   # 걷기부터 시작 (0부터 시작)
 draw_y = 100          # 화면에 나오는 y 좌표
 
+start_edge = None
+seen_other = False
+
 open_canvas(window_width, window_height)
 grass = load_image('grass.png')
 sheet = load_image('mario_sheet.png')
 sheet_h = sheet.h
 
+PAUSE_SEC = 1.0
 # -------------------------------- #
 def grid_from_top(sheet_h, col, top_row):
     sx = margin_x + col * (tile_width  + space_x)
@@ -43,9 +48,8 @@ def grid_from_top(sheet_h, col, top_row):
     sy = sheet_h - sy_from_top - tile_height
     return (sx, sy, tile_width, tile_height)
 
-# 걷기 프레임
-walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
-               for c in range(start, end_frame + 1)]
+def build_span(row, c0, c1):
+    return [grid_from_top(sheet_h, c, row) for c in range(c0, c1 + 1)]
 
 direction = 1 # 1: 오른쪽, -1: 왼쪽
 # left_limit = 80
@@ -58,23 +62,23 @@ ROLL_BOTTOM_ROW = 1
 ROLL_TOP_START,    ROLL_TOP_END    = 8, 15 # 0~7 걷기, 8~15 구르기
 ROLL_BOTTOM_START, ROLL_BOTTOM_END = 8, 15
 
-def build_span(row, c0, c1):
-    return [grid_from_top(sheet_h, c, row) for c in range(c0, c1 + 1)]
-
 roll_frames = build_span(ROLL_TOP_ROW,    ROLL_TOP_START,    ROLL_TOP_END) + \
               build_span(ROLL_BOTTOM_ROW, ROLL_BOTTOM_START, ROLL_BOTTOM_END)
-
+# 걷기 프레임
+walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
+               for c in range(start, end_frame + 1)]
 # 토글
 frames = walk_frames
 use_roll = False
-edge_hits = 0 # 모서리마다 +1
-loops_done = 0 # 왕복할 때마다 +1
+# edge_hits = 0 # 모서리마다 +1
+# loops_done = 0 # 왕복할 때마다 +1
 
 # -------------------------------- #
 
 while True:
     clear_canvas()
     grass.draw(400, 30)
+
     # sx, sy, sw, sh = walk_frames[frame]
     sx, sy, sw, sh = frames[frame]
     dw, dh = int(sw * scale), int(sh * scale)
@@ -87,15 +91,10 @@ while True:
     update_canvas()
     delay(frame_time)
 
-    frame = (frame + 1) % len(walk_frames)
-    # frame += 1
-    # if frame >= len(frames):
-    #     frame = 0
-    #     # 한 바퀴 토글
-    #     use_roll = not use_roll
-    #     frames = roll_frames if use_roll else walk_frames
+    frame = (frame + 1) % len(frames)
 
     walk_x += speed * direction
+
 
     if walk_x >= right_limit:
         walk_x = right_limit
@@ -107,13 +106,12 @@ while True:
         edge_hits += 1
 
     if edge_hits >= 5:
-        edge_hits = 0
-        loops_done += 1
+            edge_hits = 0
+            use_roll = not use_roll
+            frames = roll_frames if use_roll else walk_frames
+            frame = 0
 
-        use_roll = not use_roll
-        frames = roll_frames if use_roll else walk_frames
-        frame = 0
-        loops_done = 0
+
 
 close_canvas()
 
