@@ -1,15 +1,13 @@
-from inspect import walktree
-
 from pico2d import *
 
 open_canvas()
 
 scale = 3 # 캐릭터 확대 조절
-speed = 8 # 캐릭터 이동 속도
+speed = 20 # 캐릭터 이동 속도
 FPS = 10 # 애니메이션 속도
 
-tile_width = 30 # 타일 가로, 세로 크기
-tile_height = 30
+tile_width = 27 # 타일 가로, 세로 크기
+tile_height = 35
 
 margin_x = 0 # 시트 시작 여백
 margin_y = 0
@@ -32,6 +30,7 @@ TOP_ROW_FROM_TOP = 0   # 걷기부터 시작 (0부터 시작)
 draw_y = 300          # 화면에 나오는 y 좌표
 
 open_canvas(window_width, window_height)
+grass = load_image('grass.png')
 sheet = load_image('mario_sheet.png')
 sheet_h = sheet.h
 
