@@ -1,6 +1,6 @@
 from pico2d import *
 
-open_canvas()
+# open_canvas()
 
 scale = 3 # 캐릭터 확대 조절
 speed = 20 # 캐릭터 이동 속도
@@ -17,7 +17,7 @@ space_y = 0
 
 walk_x = 0
 start = 0
-end_frame = 7 # 마지막 프레임
+end_frame = 6 # 마지막 프레임
 
 frame = 0
 frame_time = 1.0 / FPS
@@ -45,18 +45,34 @@ def grid_from_top(sheet_h, col, top_row):
 walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
                for c in range(start, end_frame + 1)]
 
-while walk_x < window_width - 80:
+direction = 1 # 1: 오른쪽, -1: 왼쪽
+left_limit = 80
+right_limit = window_width - 80
+
+# while walk_x < window_width - 80:
+while True:
     clear_canvas()
     grass.draw(400, 30)
     sx, sy, sw, sh = walk_frames[frame]
     dw, dh = int(sw * scale), int(sh * scale)
-    sheet.clip_draw(sx, sy, sw, sh, walk_x, draw_y, dw, dh)
+
+    if direction == 1:
+        sheet.clip_draw(sx, sy, sw, sh, walk_x, draw_y, dw, dh)
+    else:
+        sheet.clip_composite_draw(sx, sy, sw, sh, 0, 'h', walk_x, draw_y, dw, dh)
 
     update_canvas()
     delay(frame_time)
 
     frame = (frame + 1) % len(walk_frames)
-    walk_x += speed
+    walk_x += speed * direction
+
+    if walk_x >= right_limit:
+        walk_x = right_limit
+        direction = -1
+    elif walk_x <= left_limit:
+        walk_x = left_limit
+        direction = 1
 
 close_canvas()
 
