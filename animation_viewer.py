@@ -3,7 +3,7 @@ from pico2d import *
 # open_canvas()
 
 scale = 3 # 캐릭터 확대 조절
-speed = 20 # 캐릭터 이동 속도
+speed = 30 # 캐릭터 이동 속도
 FPS = 10 # 애니메이션 속도
 
 tile_width = 27 # 타일 가로, 세로 크기
@@ -15,7 +15,9 @@ margin_y = 0
 space_x = 0 # 타일마다 여백
 space_y = 0
 
-walk_x = 0
+# walk_x = 0
+left_limit = 80
+walk_x = left_limit
 start = 0
 end_frame = 6 # 마지막 프레임
 
@@ -46,7 +48,7 @@ walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
                for c in range(start, end_frame + 1)]
 
 direction = 1 # 1: 오른쪽, -1: 왼쪽
-left_limit = 80
+# left_limit = 80
 right_limit = window_width - 80
 
 # 구르기
@@ -105,13 +107,13 @@ while True:
         edge_hits += 1
 
     if edge_hits >= 5:
-            edge_hits = 0
-            loops_done += 1
+        edge_hits = 0
+        loops_done += 1
 
-            use_roll = not use_roll
-            frames = roll_frames if use_roll else walk_frames
-            frame = 0
-            loops_done = 0
+        use_roll = not use_roll
+        frames = roll_frames if use_roll else walk_frames
+        frame = 0
+        loops_done = 0
 
 close_canvas()
 
