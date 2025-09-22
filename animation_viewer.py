@@ -3,7 +3,7 @@ from pico2d import *
 # open_canvas()
 
 scale = 3 # 캐릭터 확대 조절
-speed = 30 # 캐릭터 이동 속도
+speed = 35 # 캐릭터 이동 속도
 FPS = 10 # 애니메이션 속도
 
 tile_width = 27 # 타일 가로, 세로 크기
@@ -34,7 +34,11 @@ draw_y = 100          # 화면에 나오는 y 좌표
 
 start_edge = None
 seen_other = False
-
+# -------------------------------- #
+ #3번째 애니메이션
+EXTRA_ROW    = 2   # 3번째 행
+EXTRA_START, EXTRA_END = 1, 17 # 1~17 프레임
+# -------------------------------- #
 open_canvas(window_width, window_height)
 grass = load_image('grass.png')
 sheet = load_image('mario_sheet.png')
@@ -67,14 +71,21 @@ roll_frames = build_span(ROLL_TOP_ROW,    ROLL_TOP_START,    ROLL_TOP_END) + \
 # 걷기 프레임
 walk_frames = [grid_from_top(sheet_h, c, TOP_ROW_FROM_TOP)
                for c in range(start, end_frame + 1)]
-# 토글
-frames = walk_frames
-use_roll = False
-# edge_hits = 0 # 모서리마다 +1
-# loops_done = 0 # 왕복할 때마다 +1
+# # 토글
+# frames = walk_frames
+# use_roll = False
+# # edge_hits = 0 # 모서리마다 +1
+# # loops_done = 0 # 왕복할 때마다 +1
 
 # -------------------------------- #
+extra_frames = build_span(EXTRA_ROW, EXTRA_START, EXTRA_END)
 
+anims = [walk_frames, roll_frames, extra_frames]  # 걷기 → 구르기 → 3행(1~15)
+anim_idx = 0
+frames = anims[anim_idx]
+frame = 0
+
+# -------------------------------- #
 while True:
     clear_canvas()
     grass.draw(400, 30)
@@ -95,7 +106,6 @@ while True:
 
     walk_x += speed * direction
 
-
     if walk_x >= right_limit:
         walk_x = right_limit
         direction = -1
@@ -105,13 +115,17 @@ while True:
         direction = 1
         edge_hits += 1
 
+    # if edge_hits >= 5:
+    #         edge_hits = 0
+    #         use_roll = not use_roll
+    #         frames = roll_frames if use_roll else walk_frames
+    #         frame = 0
     if edge_hits >= 5:
-            edge_hits = 0
-            use_roll = not use_roll
-            frames = roll_frames if use_roll else walk_frames
-            frame = 0
-
-
+        edge_hits = 0
+        anim_idx = (anim_idx + 1) % len(anims)
+        frames = anims[anim_idx]
+        frame = 0
+        delay(PAUSE_SEC)
 
 close_canvas()
 
